@@ -3,18 +3,22 @@ const themeToggle = document.getElementById('themeToggle');
 
 if (localStorage.getItem('tema_a20km') === 'dark') {
     document.body.classList.add('dark-mode');
-    themeToggle.textContent = '☀️';
+    if (themeToggle) themeToggle.textContent = '☀️';
 }
 
-themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    themeToggle.textContent = isDark ? '☀️' : '🌙';
-    localStorage.setItem('tema_a20km', isDark ? 'dark' : 'light');
-});
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        themeToggle.textContent = isDark ? '☀️' : '🌙';
+        localStorage.setItem('tema_a20km', isDark ? 'dark' : 'light');
+    });
+}
 
 // 2. NAVEGAÇÃO ENTRE PÁGINAS (SPA ROUTER)
 function mudarPagina(pageId) {
+    if (!pageId) return;
+
     document.querySelectorAll('.page-view').forEach(sec => {
         sec.classList.remove('active');
     });
@@ -34,15 +38,15 @@ function mudarPagina(pageId) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.querySelectorAll('.nav-link, .brand').forEach(el => {
-    el.addEventListener('click', function(e) {
+document.querySelectorAll('.nav-link, .brand-inst').forEach(el => {
+    el.addEventListener('click', function (e) {
         e.preventDefault();
         mudarPagina(this.getAttribute('data-page'));
     });
 });
 
 document.querySelectorAll('.go-to-page').forEach(btn => {
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function () {
         mudarPagina(this.getAttribute('data-page'));
     });
 });
@@ -65,17 +69,23 @@ async function carregarMeteorologia() {
         const icone = aChover ? '🌧️' : (ventoForte ? '💨' : '☀️');
         const estadoTempo = aChover ? 'Chuva em Almeirim' : 'Bom tempo em Almeirim';
 
-        weatherEl.innerHTML = `<span>${icone} <strong>${temp}°C</strong> • Vento ${vento} km/h — ${estadoTempo}</span>`;
+        if (weatherEl) {
+            weatherEl.innerHTML = `<span>${icone} <strong>${temp}°C</strong> • Vento ${vento} km/h — ${estadoTempo}</span>`;
+        }
 
-        if (aChover) {
-            courtStatusEl.innerHTML = `<span style="background:#ef4444;color:#fff;">⚠️ Piso Molhado (Campos sem cobertura)</span>`;
-        } else if (ventoForte) {
-            courtStatusEl.innerHTML = `<span>🌬️ Campos Operacionais (Atenção ao vento)</span>`;
-        } else {
-            courtStatusEl.innerHTML = `<span>✅ 3 Campos Piso Rápido Operacionais</span>`;
+        if (courtStatusEl) {
+            if (aChover) {
+                courtStatusEl.innerHTML = `<span style="background:#ef4444;color:#fff;">⚠️ Piso Molhado (Campos sem cobertura)</span>`;
+            } else if (ventoForte) {
+                courtStatusEl.innerHTML = `<span>🌬️ Campos Operacionais (Atenção ao vento)</span>`;
+            } else {
+                courtStatusEl.innerHTML = `<span>✅ 3 Campos Piso Rápido Operacionais</span>`;
+            }
         }
     } catch (erro) {
-        weatherEl.innerHTML = `<span>🌤️ Almeirim • Consulta condições locais antes do treino</span>`;
+        if (weatherEl) {
+            weatherEl.innerHTML = `<span>🌤️ Almeirim • Consulta condições locais antes do treino</span>`;
+        }
     }
 }
 
@@ -89,9 +99,9 @@ function lerImagemRedimensionada(ficheiro, fallback = null) {
             return;
         }
         const reader = new FileReader();
-        reader.onload = function(evento) {
+        reader.onload = function (evento) {
             const img = new Image();
-            img.onload = function() {
+            img.onload = function () {
                 const canvas = document.createElement('canvas');
                 const maxWidth = 800;
                 const scale = Math.min(1, maxWidth / img.width);
@@ -107,192 +117,7 @@ function lerImagemRedimensionada(ficheiro, fallback = null) {
     });
 }
 
-// 4. FEED DE NOTÍCIAS DOS ATLETAS (EM DESTAQUE + PREVIEW NA HOME)
-const btnToggleFeed = document.getElementById('toggleFormFeed');
-const formFeed = document.getElementById('formFeed');
-const listaFeed = document.getElementById('listaFeed');
-const homeFeedPreview = document.getElementById('homeFeedPreview');
-const feedFilterBtns = document.querySelectorAll('.feed-filter-btn');
-const reporFeedBtn = document.getElementById('reporFeedBtn');
-const inputFeedFoto = document.getElementById('feedFotoFicheiro');
-const nomeFeedFicheiro = document.getElementById('nomeFeedFicheiro');
-
-const FEED_INICIAL = [
-    {
-        id: 'feed-1',
-        categoria: 'competicao',
-        categoriaLabel: '🎾 Competição',
-        atleta: 'Equipa Sub-14 & Sub-16 A20kmAlmeirim',
-        titulo: 'Convocatória para a próxima etapa regional',
-        texto: 'Os nossos atletas de pré-competição e competição concluíram mais uma semana intensa de preparação nos courts do Parque da Zona Norte, prontos para representar Almeirim nos encontros oficiais.',
-        foto: null
-    },
-    {
-        id: 'feed-2',
-        categoria: 'formacao',
-        categoriaLabel: '🌱 Formação',
-        atleta: 'Grupo de Iniciação',
-        titulo: 'Novos talentos dão os primeiros passos no court',
-        texto: 'Sob orientação da equipa técnica, os mais novos continuam a evoluir no controlo de bola, coordenação e espírito desportivo em cada sessão semanal.',
-        foto: null
-    },
-    {
-        id: 'feed-3',
-        categoria: 'clube',
-        categoriaLabel: '💜 Espírito de Equipa',
-        atleta: 'Todos os Escalões',
-        titulo: 'União e fair-play dentro e fora de campo',
-        texto: 'Mais do que resultados, o ténis na Associação 20 km de Almeirim cresce com o apoio entre colegas de treino, famílias e treinadores.',
-        foto: null
-    }
-];
-
-let filtroFeedAtual = 'todos';
-let feedGuardado = JSON.parse(localStorage.getItem('feed_atletas_a20km')) || [];
-let feedApagado = JSON.parse(localStorage.getItem('feed_apagado_a20km')) || [];
-
-btnToggleFeed.addEventListener('click', () => {
-    formFeed.classList.toggle('hidden');
-});
-
-inputFeedFoto.addEventListener('change', function() {
-    nomeFeedFicheiro.textContent = (this.files && this.files[0]) ? this.files[0].name : 'Foto (opcional)';
-});
-
-function obterPostsFeedAtivos() {
-    const todos = [...feedGuardado, ...FEED_INICIAL];
-    return todos.filter(post => !feedApagado.includes(post.id));
-}
-
-function renderizarFeed() {
-    const ativos = obterPostsFeedAtivos();
-
-    homeFeedPreview.innerHTML = '';
-    ativos.slice(0, 2).forEach(post => {
-        const div = document.createElement('div');
-        div.className = 'spotlight-item';
-        div.innerHTML = `
-            <small>${post.categoriaLabel} • ${post.atleta}</small>
-            <h4>${post.titulo}</h4>
-            <p>${post.texto.length > 115 ? post.texto.slice(0, 115) + '...' : post.texto}</p>
-        `;
-        homeFeedPreview.appendChild(div);
-    });
-
-    listaFeed.innerHTML = '';
-    const filtrados = ativos.filter(p => filtroFeedAtual === 'todos' || p.categoria === filtroFeedAtual);
-
-    if (filtrados.length === 0) {
-        listaFeed.innerHTML = '<p class="empty-msg">Ainda não há publicações nesta categoria.</p>';
-        return;
-    }
-
-    filtrados.forEach(post => {
-        const art = document.createElement('article');
-        art.className = 'feed-post';
-        art.setAttribute('data-id', post.id);
-
-        const header = document.createElement('div');
-        header.className = 'feed-post-header';
-        header.innerHTML = `
-            <div>
-                <span class="feed-cat-tag">${post.categoriaLabel}</span>
-                <span class="feed-atleta-name" style="margin-left:0.5rem;">• ${post.atleta}</span>
-            </div>
-            <button type="button" class="btn-delete-inline" title="Remover publicação">🗑️ Remover</button>
-        `;
-
-        const h3 = document.createElement('h3');
-        h3.textContent = post.titulo;
-
-        const p = document.createElement('p');
-        p.textContent = post.texto;
-
-        art.appendChild(header);
-        art.appendChild(h3);
-        art.appendChild(p);
-
-        if (post.texto.length > 170) {
-            p.classList.add('news-text-clamped');
-            const readBtn = document.createElement('button');
-            readBtn.type = 'button';
-            readBtn.className = 'btn-read-more';
-            readBtn.textContent = 'Ler mais ▾';
-            readBtn.addEventListener('click', () => {
-                const exp = !p.classList.toggle('news-text-clamped');
-                readBtn.textContent = exp ? 'Ler menos ▴' : 'Ler mais ▾';
-            });
-            art.appendChild(readBtn);
-        }
-
-        if (post.foto) {
-            const img = document.createElement('img');
-            img.src = post.foto;
-            img.alt = post.titulo;
-            img.className = 'feed-post-img';
-            art.appendChild(img);
-        }
-
-        listaFeed.appendChild(art);
-    });
-}
-
-renderizarFeed();
-
-feedFilterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        feedFilterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        filtroFeedAtual = btn.getAttribute('data-feed');
-        renderizarFeed();
-    });
-});
-
-formFeed.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const cat = document.getElementById('feedCategoria').value;
-    const labels = {
-        competicao: '🎾 Competição',
-        formacao: '🌱 Formação',
-        clube: '💜 Espírito de Equipa'
-    };
-    const fotoData = await lerImagemRedimensionada(inputFeedFoto.files[0], null);
-
-    feedGuardado.unshift({
-        id: 'feed-' + Date.now(),
-        categoria: cat,
-        categoriaLabel: labels[cat] || '🎾 Clube',
-        atleta: document.getElementById('feedAtleta').value.trim(),
-        titulo: document.getElementById('feedTitulo').value.trim(),
-        texto: document.getElementById('feedTexto').value.trim(),
-        foto: fotoData
-    });
-
-    localStorage.setItem('feed_atletas_a20km', JSON.stringify(feedGuardado));
-    renderizarFeed();
-    this.reset();
-    nomeFeedFicheiro.textContent = 'Foto (opcional)';
-    formFeed.classList.add('hidden');
-});
-
-listaFeed.addEventListener('click', (e) => {
-    const btn = e.target.closest('.btn-delete-inline');
-    if (!btn) return;
-    const id = btn.closest('.feed-post').getAttribute('data-id');
-    feedGuardado = feedGuardado.filter(p => p.id !== id);
-    if (!feedApagado.includes(id)) feedApagado.push(id);
-    localStorage.setItem('feed_atletas_a20km', JSON.stringify(feedGuardado));
-    localStorage.setItem('feed_apagado_a20km', JSON.stringify(feedApagado));
-    renderizarFeed();
-});
-
-reporFeedBtn.addEventListener('click', () => {
-    feedApagado = [];
-    localStorage.removeItem('feed_apagado_a20km');
-    renderizarFeed();
-});
-
-// 5. CALENDÁRIO DE EVENTOS E JOGOS
+// 4. CALENDÁRIO DE EVENTOS E JOGOS
 const btnToggleEvento = document.getElementById('toggleFormEvento');
 const formEvento = document.getElementById('formEvento');
 const listaEventos = document.getElementById('listaEventos');
@@ -335,9 +160,11 @@ let filtroCalAtual = 'todos';
 let eventosGuardados = JSON.parse(localStorage.getItem('eventos_a20km')) || [];
 let eventosApagados = JSON.parse(localStorage.getItem('eventos_apagados_a20km')) || [];
 
-btnToggleEvento.addEventListener('click', () => {
-    formEvento.classList.toggle('hidden');
-});
+if (btnToggleEvento && formEvento) {
+    btnToggleEvento.addEventListener('click', () => {
+        formEvento.classList.toggle('hidden');
+    });
+}
 
 function formatarDiaMes(dataISO) {
     const partes = dataISO.split('-');
@@ -350,6 +177,8 @@ function formatarDiaMes(dataISO) {
 }
 
 function renderizarCalendario() {
+    if (!listaEventos) return;
+
     const todos = [...eventosGuardados, ...EVENTOS_INICIAIS]
         .filter(ev => !eventosApagados.includes(ev.id))
         .sort((a, b) => a.data.localeCompare(b.data));
@@ -402,42 +231,48 @@ calFilterBtns.forEach(btn => {
     });
 });
 
-formEvento.addEventListener('submit', function(e) {
-    e.preventDefault();
-    eventosGuardados.push({
-        id: 'ev-' + Date.now(),
-        tipo: document.getElementById('evTipo').value,
-        data: document.getElementById('evData').value,
-        hora: document.getElementById('evHora').value.trim(),
-        titulo: document.getElementById('evTitulo').value.trim(),
-        local: document.getElementById('evLocal').value.trim(),
-        desc: document.getElementById('evDesc').value.trim()
+if (formEvento) {
+    formEvento.addEventListener('submit', function (e) {
+        e.preventDefault();
+        eventosGuardados.push({
+            id: 'ev-' + Date.now(),
+            tipo: document.getElementById('evTipo').value,
+            data: document.getElementById('evData').value,
+            hora: document.getElementById('evHora').value.trim(),
+            titulo: document.getElementById('evTitulo').value.trim(),
+            local: document.getElementById('evLocal').value.trim(),
+            desc: document.getElementById('evDesc').value.trim()
+        });
+
+        localStorage.setItem('eventos_a20km', JSON.stringify(eventosGuardados));
+        renderizarCalendario();
+        this.reset();
+        formEvento.classList.add('hidden');
     });
+}
 
-    localStorage.setItem('eventos_a20km', JSON.stringify(eventosGuardados));
-    renderizarCalendario();
-    this.reset();
-    formEvento.classList.add('hidden');
-});
+if (listaEventos) {
+    listaEventos.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-delete-inline');
+        if (!btn) return;
+        const id = btn.closest('.event-card').getAttribute('data-id');
+        eventosGuardados = eventosGuardados.filter(ev => ev.id !== id);
+        if (!eventosApagados.includes(id)) eventosApagados.push(id);
+        localStorage.setItem('eventos_a20km', JSON.stringify(eventosGuardados));
+        localStorage.setItem('eventos_apagados_a20km', JSON.stringify(eventosApagados));
+        renderizarCalendario();
+    });
+}
 
-listaEventos.addEventListener('click', (e) => {
-    const btn = e.target.closest('.btn-delete-inline');
-    if (!btn) return;
-    const id = btn.closest('.event-card').getAttribute('data-id');
-    eventosGuardados = eventosGuardados.filter(ev => ev.id !== id);
-    if (!eventosApagados.includes(id)) eventosApagados.push(id);
-    localStorage.setItem('eventos_a20km', JSON.stringify(eventosGuardados));
-    localStorage.setItem('eventos_apagados_a20km', JSON.stringify(eventosApagados));
-    renderizarCalendario();
-});
+if (reporEventosBtn) {
+    reporEventosBtn.addEventListener('click', () => {
+        eventosApagados = [];
+        localStorage.removeItem('eventos_apagados_a20km');
+        renderizarCalendario();
+    });
+}
 
-reporEventosBtn.addEventListener('click', () => {
-    eventosApagados = [];
-    localStorage.removeItem('eventos_apagados_a20km');
-    renderizarCalendario();
-});
-
-// 6. FILTRO INTERATIVO DOS HORÁRIOS DE TREINO
+// 5. FILTRO INTERATIVO DOS HORÁRIOS DE TREINO
 const filterBtns = document.querySelectorAll('.filter-btn');
 const scheduleCards = document.querySelectorAll('.schedule-card');
 
@@ -455,7 +290,7 @@ filterBtns.forEach(btn => {
     });
 });
 
-// 7. NOTÍCIAS & TORNEIOS: UPLOAD DE FOTO, LER MAIS, PESQUISAR, FILTRAR E ELIMINAR
+// 6. NOTÍCIAS & TORNEIOS: UPLOAD DE FOTO, LER MAIS, PESQUISAR, FILTRAR E ELIMINAR
 const btnToggleNoticia = document.getElementById('toggleFormNoticia');
 const formNoticia = document.getElementById('formNoticia');
 const listaNoticias = document.getElementById('listaNoticias');
@@ -502,17 +337,21 @@ let filtroResultadoAtual = 'todos';
 let noticiasGuardadas = JSON.parse(localStorage.getItem('noticias_a20km')) || [];
 let noticiasApagadas = JSON.parse(localStorage.getItem('noticias_apagadas_a20km')) || [];
 
-btnToggleNoticia.addEventListener('click', () => {
-    formNoticia.classList.toggle('hidden');
-});
+if (btnToggleNoticia && formNoticia) {
+    btnToggleNoticia.addEventListener('click', () => {
+        formNoticia.classList.toggle('hidden');
+    });
+}
 
-inputFotoFicheiro.addEventListener('change', function() {
-    if (this.files && this.files[0]) {
-        nomeFicheiroEscolhido.textContent = this.files[0].name;
-    } else {
-        nomeFicheiroEscolhido.textContent = 'Escolher Foto (opcional)';
-    }
-});
+if (inputFotoFicheiro && nomeFicheiroEscolhido) {
+    inputFotoFicheiro.addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+            nomeFicheiroEscolhido.textContent = this.files[0].name;
+        } else {
+            nomeFicheiroEscolhido.textContent = 'Escolher Foto (opcional)';
+        }
+    });
+}
 
 function classificarResultado(texto) {
     const t = texto.toLowerCase();
@@ -531,7 +370,8 @@ function guardarEstadoNoticias() {
 }
 
 function filtrarNoticias() {
-    const termo = inputPesquisa.value.toLowerCase().trim();
+    if (!listaNoticias) return;
+    const termo = inputPesquisa ? inputPesquisa.value.toLowerCase().trim() : '';
     const cards = listaNoticias.querySelectorAll('.news-card');
     let visiveis = 0;
 
@@ -550,10 +390,12 @@ function filtrarNoticias() {
         }
     });
 
-    if (visiveis === 0) {
-        semResultadosMsg.classList.remove('hidden');
-    } else {
-        semResultadosMsg.classList.add('hidden');
+    if (semResultadosMsg) {
+        if (visiveis === 0) {
+            semResultadosMsg.classList.remove('hidden');
+        } else {
+            semResultadosMsg.classList.add('hidden');
+        }
     }
 }
 
@@ -621,9 +463,10 @@ function criarElementoNoticia(noticia) {
 }
 
 function renderizarMuralCompleto() {
+    if (!listaNoticias) return;
     listaNoticias.innerHTML = '';
 
-    noticiasGuardadas.forEach(noticia => {
+    [...noticiasGuardadas].reverse().forEach(noticia => {
         if (!noticiasApagadas.includes(noticia.id)) {
             listaNoticias.appendChild(criarElementoNoticia(noticia));
         }
@@ -640,34 +483,41 @@ function renderizarMuralCompleto() {
 
 renderizarMuralCompleto();
 
-listaNoticias.addEventListener('click', function(e) {
-    const deleteBtn = e.target.closest('.btn-delete-news');
-    if (!deleteBtn) return;
+if (listaNoticias) {
+    listaNoticias.addEventListener('click', function (e) {
+        const deleteBtn = e.target.closest('.btn-delete-news');
+        if (!deleteBtn) return;
 
-    const card = deleteBtn.closest('.news-card');
-    const id = card.getAttribute('data-id');
+        const card = deleteBtn.closest('.news-card');
+        const id = card.getAttribute('data-id');
 
-    noticiasGuardadas = noticiasGuardadas.filter(item => item.id !== id);
-    if (!noticiasApagadas.includes(id)) {
-        noticiasApagadas.push(id);
-    }
+        noticiasGuardadas = noticiasGuardadas.filter(item => item.id !== id);
+        if (!noticiasApagadas.includes(id)) {
+            noticiasApagadas.push(id);
+        }
 
-    guardarEstadoNoticias();
-    card.remove();
-    filtrarNoticias();
-});
+        guardarEstadoNoticias();
+        card.remove();
+        filtrarNoticias();
+    });
+}
 
-reporNoticiasBtn.addEventListener('click', () => {
-    noticiasApagadas = [];
-    localStorage.removeItem('noticias_apagadas_a20km');
-    inputPesquisa.value = '';
-    filtroResultadoAtual = 'todos';
-    newsFilterBtns.forEach(b => b.classList.remove('active'));
-    document.querySelector('.news-filter-btn[data-resultado="todos"]').classList.add('active');
-    renderizarMuralCompleto();
-});
+if (reporNoticiasBtn) {
+    reporNoticiasBtn.addEventListener('click', () => {
+        noticiasApagadas = [];
+        localStorage.removeItem('noticias_apagadas_a20km');
+        if (inputPesquisa) inputPesquisa.value = '';
+        filtroResultadoAtual = 'todos';
+        newsFilterBtns.forEach(b => b.classList.remove('active'));
+        const btnTodos = document.querySelector('.news-filter-btn[data-resultado="todos"]');
+        if (btnTodos) btnTodos.classList.add('active');
+        renderizarMuralCompleto();
+    });
+}
 
-inputPesquisa.addEventListener('input', filtrarNoticias);
+if (inputPesquisa) {
+    inputPesquisa.addEventListener('input', filtrarNoticias);
+}
 
 newsFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -678,45 +528,52 @@ newsFilterBtns.forEach(btn => {
     });
 });
 
-formNoticia.addEventListener('submit', async function(e) {
-    e.preventDefault();
+if (formNoticia) {
+    formNoticia.addEventListener('submit', async function (e) {
+        e.preventDefault();
 
-    const atletaRaw = document.getElementById('atletaNome').value.trim();
-    const resultadoRaw = document.getElementById('resultadoTexto').value.trim();
-    const ficheiroFoto = inputFotoFicheiro.files[0];
-    const fotoDataUrl = await lerImagemRedimensionada(ficheiroFoto, FOTO_PADRAO_NOTICIA);
+        const atletaRaw = document.getElementById('atletaNome').value.trim();
+        const resultadoRaw = document.getElementById('resultadoTexto').value.trim();
+        const ficheiroFoto = inputFotoFicheiro ? inputFotoFicheiro.files[0] : null;
+        const fotoDataUrl = await lerImagemRedimensionada(ficheiroFoto, FOTO_PADRAO_NOTICIA);
 
-    const novaNoticia = {
-        id: 'noticia-' + Date.now(),
-        tipo: classificarResultado(resultadoRaw),
-        atleta: `${atletaRaw} em destaque`,
-        torneio: document.getElementById('torneioNome').value.trim(),
-        resultado: `🎾 ${resultadoRaw}`,
-        resumo: document.getElementById('resumoNoticia').value.trim(),
-        foto: fotoDataUrl
-    };
+        const novaNoticia = {
+            id: 'noticia-' + Date.now(),
+            tipo: classificarResultado(resultadoRaw),
+            atleta: `${atletaRaw} em destaque`,
+            torneio: document.getElementById('torneioNome').value.trim(),
+            resultado: `🎾 ${resultadoRaw}`,
+            resumo: document.getElementById('resumoNoticia').value.trim(),
+            foto: fotoDataUrl
+        };
 
-    noticiasGuardadas.push(novaNoticia);
-    guardarEstadoNoticias();
+        noticiasGuardadas.push(novaNoticia);
+        guardarEstadoNoticias();
 
-    renderizarMuralCompleto();
-    this.reset();
-    nomeFicheiroEscolhido.textContent = 'Escolher Foto (opcional)';
-    formNoticia.classList.add('hidden');
-});
+        renderizarMuralCompleto();
+        this.reset();
+        if (nomeFicheiroEscolhido) nomeFicheiroEscolhido.textContent = 'Escolher Foto (opcional)';
+        formNoticia.classList.add('hidden');
+    });
+}
 
-// 8. FORMULÁRIO DE CONTACTO / MARCAÇÃO
-document.getElementById('contactoForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const nome = document.getElementById('nomeContacto').value;
-    const assunto = document.getElementById('assuntoContacto').value;
+// 7. FORMULÁRIO DE CONTACTO / MARCAÇÃO
+const contactoForm = document.getElementById('contactoForm');
+if (contactoForm) {
+    contactoForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nome = document.getElementById('nomeContacto').value;
+        const assunto = document.getElementById('assuntoContacto').value;
 
-    const feedback = document.getElementById('feedbackContacto');
-    feedback.textContent = `✅ Obrigado, ${nome}! Recebemos o teu pedido (${assunto}). Para marcações imediatas de court ou aulas, podes também ligar para as Piscinas de Almeirim (243 594 130).`;
-    this.reset();
-});
+        const feedback = document.getElementById('feedbackContacto');
+        if (feedback) {
+            feedback.textContent = `✅ Obrigado, ${nome}! Recebemos o teu pedido (${assunto}). Para marcações imediatas de court ou aulas, podes também ligar para as Piscinas de Almeirim (243 594 130).`;
+        }
+        this.reset();
+    });
+}
 
-// 9. BOTÕES COPIAR TELEFONE E EMAIL
+// 8. BOTÕES COPIAR TELEFONE E EMAIL
 document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
         const valor = btn.getAttribute('data-copy');
