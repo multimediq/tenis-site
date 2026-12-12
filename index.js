@@ -81,7 +81,363 @@ async function carregarMeteorologia() {
 
 carregarMeteorologia();
 
-// 4. FILTRO INTERATIVO DOS HORÁRIOS DE TREINO
+// Utilitário para redimensionar imagem carregada pelo utilizador
+function lerImagemRedimensionada(ficheiro, fallback = null) {
+    return new Promise((resolve) => {
+        if (!ficheiro) {
+            resolve(fallback);
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(evento) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxWidth = 800;
+                const scale = Math.min(1, maxWidth / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.8));
+            };
+            img.src = evento.target.result;
+        };
+        reader.readAsDataURL(ficheiro);
+    });
+}
+
+// 4. FEED DE NOTÍCIAS DOS ATLETAS (EM DESTAQUE + PREVIEW NA HOME)
+const btnToggleFeed = document.getElementById('toggleFormFeed');
+const formFeed = document.getElementById('formFeed');
+const listaFeed = document.getElementById('listaFeed');
+const homeFeedPreview = document.getElementById('homeFeedPreview');
+const feedFilterBtns = document.querySelectorAll('.feed-filter-btn');
+const reporFeedBtn = document.getElementById('reporFeedBtn');
+const inputFeedFoto = document.getElementById('feedFotoFicheiro');
+const nomeFeedFicheiro = document.getElementById('nomeFeedFicheiro');
+
+const FEED_INICIAL = [
+    {
+        id: 'feed-1',
+        categoria: 'competicao',
+        categoriaLabel: '🎾 Competição',
+        atleta: 'Equipa Sub-14 & Sub-16 A20kmAlmeirim',
+        titulo: 'Convocatória para a próxima etapa regional',
+        texto: 'Os nossos atletas de pré-competição e competição concluíram mais uma semana intensa de preparação nos courts do Parque da Zona Norte, prontos para representar Almeirim nos encontros oficiais.',
+        foto: null
+    },
+    {
+        id: 'feed-2',
+        categoria: 'formacao',
+        categoriaLabel: '🌱 Formação',
+        atleta: 'Grupo de Iniciação',
+        titulo: 'Novos talentos dão os primeiros passos no court',
+        texto: 'Sob orientação da equipa técnica, os mais novos continuam a evoluir no controlo de bola, coordenação e espírito desportivo em cada sessão semanal.',
+        foto: null
+    },
+    {
+        id: 'feed-3',
+        categoria: 'clube',
+        categoriaLabel: '💜 Espírito de Equipa',
+        atleta: 'Todos os Escalões',
+        titulo: 'União e fair-play dentro e fora de campo',
+        texto: 'Mais do que resultados, o ténis na Associação 20 km de Almeirim cresce com o apoio entre colegas de treino, famílias e treinadores.',
+        foto: null
+    }
+];
+
+let filtroFeedAtual = 'todos';
+let feedGuardado = JSON.parse(localStorage.getItem('feed_atletas_a20km')) || [];
+let feedApagado = JSON.parse(localStorage.getItem('feed_apagado_a20km')) || [];
+
+btnToggleFeed.addEventListener('click', () => {
+    formFeed.classList.toggle('hidden');
+});
+
+inputFeedFoto.addEventListener('change', function() {
+    nomeFeedFicheiro.textContent = (this.files && this.files[0]) ? this.files[0].name : 'Foto (opcional)';
+});
+
+function obterPostsFeedAtivos() {
+    const todos = [...feedGuardado, ...FEED_INICIAL];
+    return todos.filter(post => !feedApagado.includes(post.id));
+}
+
+function renderizarFeed() {
+    const ativos = obterPostsFeedAtivos();
+
+    homeFeedPreview.innerHTML = '';
+    ativos.slice(0, 2).forEach(post => {
+        const div = document.createElement('div');
+        div.className = 'spotlight-item';
+        div.innerHTML = `
+            <small>${post.categoriaLabel} • ${post.atleta}</small>
+            <h4>${post.titulo}</h4>
+            <p>${post.texto.length > 115 ? post.texto.slice(0, 115) + '...' : post.texto}</p>
+        `;
+        homeFeedPreview.appendChild(div);
+    });
+
+    listaFeed.innerHTML = '';
+    const filtrados = ativos.filter(p => filtroFeedAtual === 'todos' || p.categoria === filtroFeedAtual);
+
+    if (filtrados.length === 0) {
+        listaFeed.innerHTML = '<p class="empty-msg">Ainda não há publicações nesta categoria.</p>';
+        return;
+    }
+
+    filtrados.forEach(post => {
+        const art = document.createElement('article');
+        art.className = 'feed-post';
+        art.setAttribute('data-id', post.id);
+
+        const header = document.createElement('div');
+        header.className = 'feed-post-header';
+        header.innerHTML = `
+            <div>
+                <span class="feed-cat-tag">${post.categoriaLabel}</span>
+                <span class="feed-atleta-name" style="margin-left:0.5rem;">• ${post.atleta}</span>
+            </div>
+            <button type="button" class="btn-delete-inline" title="Remover publicação">🗑️ Remover</button>
+        `;
+
+        const h3 = document.createElement('h3');
+        h3.textContent = post.titulo;
+
+        const p = document.createElement('p');
+        p.textContent = post.texto;
+
+        art.appendChild(header);
+        art.appendChild(h3);
+        art.appendChild(p);
+
+        if (post.texto.length > 170) {
+            p.classList.add('news-text-clamped');
+            const readBtn = document.createElement('button');
+            readBtn.type = 'button';
+            readBtn.className = 'btn-read-more';
+            readBtn.textContent = 'Ler mais ▾';
+            readBtn.addEventListener('click', () => {
+                const exp = !p.classList.toggle('news-text-clamped');
+                readBtn.textContent = exp ? 'Ler menos ▴' : 'Ler mais ▾';
+            });
+            art.appendChild(readBtn);
+        }
+
+        if (post.foto) {
+            const img = document.createElement('img');
+            img.src = post.foto;
+            img.alt = post.titulo;
+            img.className = 'feed-post-img';
+            art.appendChild(img);
+        }
+
+        listaFeed.appendChild(art);
+    });
+}
+
+renderizarFeed();
+
+feedFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        feedFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroFeedAtual = btn.getAttribute('data-feed');
+        renderizarFeed();
+    });
+});
+
+formFeed.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const cat = document.getElementById('feedCategoria').value;
+    const labels = {
+        competicao: '🎾 Competição',
+        formacao: '🌱 Formação',
+        clube: '💜 Espírito de Equipa'
+    };
+    const fotoData = await lerImagemRedimensionada(inputFeedFoto.files[0], null);
+
+    feedGuardado.unshift({
+        id: 'feed-' + Date.now(),
+        categoria: cat,
+        categoriaLabel: labels[cat] || '🎾 Clube',
+        atleta: document.getElementById('feedAtleta').value.trim(),
+        titulo: document.getElementById('feedTitulo').value.trim(),
+        texto: document.getElementById('feedTexto').value.trim(),
+        foto: fotoData
+    });
+
+    localStorage.setItem('feed_atletas_a20km', JSON.stringify(feedGuardado));
+    renderizarFeed();
+    this.reset();
+    nomeFeedFicheiro.textContent = 'Foto (opcional)';
+    formFeed.classList.add('hidden');
+});
+
+listaFeed.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-delete-inline');
+    if (!btn) return;
+    const id = btn.closest('.feed-post').getAttribute('data-id');
+    feedGuardado = feedGuardado.filter(p => p.id !== id);
+    if (!feedApagado.includes(id)) feedApagado.push(id);
+    localStorage.setItem('feed_atletas_a20km', JSON.stringify(feedGuardado));
+    localStorage.setItem('feed_apagado_a20km', JSON.stringify(feedApagado));
+    renderizarFeed();
+});
+
+reporFeedBtn.addEventListener('click', () => {
+    feedApagado = [];
+    localStorage.removeItem('feed_apagado_a20km');
+    renderizarFeed();
+});
+
+// 5. CALENDÁRIO DE EVENTOS E JOGOS
+const btnToggleEvento = document.getElementById('toggleFormEvento');
+const formEvento = document.getElementById('formEvento');
+const listaEventos = document.getElementById('listaEventos');
+const calFilterBtns = document.querySelectorAll('.cal-filter-btn');
+const reporEventosBtn = document.getElementById('reporEventosBtn');
+
+const MESES_PT = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+
+const EVENTOS_INICIAIS = [
+    {
+        id: 'ev-1',
+        tipo: 'jogo',
+        data: '2026-12-19',
+        hora: '09h30',
+        titulo: 'Torneio Interno de Natal • Singulares',
+        local: 'Courts Parque da Zona Norte, Almeirim',
+        desc: 'Encontro amigável entre os escalões de Iniciação, Pré-Competição e Competição para fechar o ano em court.'
+    },
+    {
+        id: 'ev-2',
+        tipo: 'evento',
+        data: '2027-01-10',
+        hora: '10h30',
+        titulo: 'Manhã Aberta de Ténis & Experimentação',
+        local: 'Courts Parque da Zona Norte, Almeirim',
+        desc: 'Sessão aberta à comunidade de Almeirim para experimentar ténis gratuitamente com a nossa equipa técnica.'
+    },
+    {
+        id: 'ev-3',
+        tipo: 'jogo',
+        data: '2027-01-24',
+        hora: '14h30',
+        titulo: 'Encontro Interclubes Ribatejo',
+        local: 'A confirmar (Deslocação)',
+        desc: 'Jornada competitiva para os atletas de Pré-Competição e Competição.'
+    }
+];
+
+let filtroCalAtual = 'todos';
+let eventosGuardados = JSON.parse(localStorage.getItem('eventos_a20km')) || [];
+let eventosApagados = JSON.parse(localStorage.getItem('eventos_apagados_a20km')) || [];
+
+btnToggleEvento.addEventListener('click', () => {
+    formEvento.classList.toggle('hidden');
+});
+
+function formatarDiaMes(dataISO) {
+    const partes = dataISO.split('-');
+    if (partes.length !== 3) return { dia: '--', mes: 'DATA' };
+    const mesIdx = parseInt(partes[1], 10) - 1;
+    return {
+        dia: partes[2],
+        mes: MESES_PT[mesIdx] || 'MÊS'
+    };
+}
+
+function renderizarCalendario() {
+    const todos = [...eventosGuardados, ...EVENTOS_INICIAIS]
+        .filter(ev => !eventosApagados.includes(ev.id))
+        .sort((a, b) => a.data.localeCompare(b.data));
+
+    const filtrados = todos.filter(ev => filtroCalAtual === 'todos' || ev.tipo === filtroCalAtual);
+    listaEventos.innerHTML = '';
+
+    if (filtrados.length === 0) {
+        listaEventos.innerHTML = '<p class="empty-msg">Sem eventos ou jogos agendados nesta categoria.</p>';
+        return;
+    }
+
+    filtrados.forEach(ev => {
+        const { dia, mes } = formatarDiaMes(ev.data);
+        const tipoTexto = ev.tipo === 'jogo' ? '🎾 Jogo / Torneio' : '🎉 Evento do Clube';
+
+        const card = document.createElement('div');
+        card.className = 'event-card';
+        card.setAttribute('data-id', ev.id);
+
+        card.innerHTML = `
+            <div class="event-date-box">
+                <span class="ev-day">${dia}</span>
+                <span class="ev-month">${mes}</span>
+            </div>
+            <div class="event-info">
+                <div class="event-meta">
+                    <span class="event-type-badge">${tipoTexto}</span>
+                    <span>⏰ ${ev.hora}</span>
+                    <span>📍 ${ev.local}</span>
+                </div>
+                <h3>${ev.titulo}</h3>
+                <p>${ev.desc}</p>
+            </div>
+            <button type="button" class="btn-delete-inline" title="Remover evento">🗑️</button>
+        `;
+
+        listaEventos.appendChild(card);
+    });
+}
+
+renderizarCalendario();
+
+calFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        calFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroCalAtual = btn.getAttribute('data-cal');
+        renderizarCalendario();
+    });
+});
+
+formEvento.addEventListener('submit', function(e) {
+    e.preventDefault();
+    eventosGuardados.push({
+        id: 'ev-' + Date.now(),
+        tipo: document.getElementById('evTipo').value,
+        data: document.getElementById('evData').value,
+        hora: document.getElementById('evHora').value.trim(),
+        titulo: document.getElementById('evTitulo').value.trim(),
+        local: document.getElementById('evLocal').value.trim(),
+        desc: document.getElementById('evDesc').value.trim()
+    });
+
+    localStorage.setItem('eventos_a20km', JSON.stringify(eventosGuardados));
+    renderizarCalendario();
+    this.reset();
+    formEvento.classList.add('hidden');
+});
+
+listaEventos.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-delete-inline');
+    if (!btn) return;
+    const id = btn.closest('.event-card').getAttribute('data-id');
+    eventosGuardados = eventosGuardados.filter(ev => ev.id !== id);
+    if (!eventosApagados.includes(id)) eventosApagados.push(id);
+    localStorage.setItem('eventos_a20km', JSON.stringify(eventosGuardados));
+    localStorage.setItem('eventos_apagados_a20km', JSON.stringify(eventosApagados));
+    renderizarCalendario();
+});
+
+reporEventosBtn.addEventListener('click', () => {
+    eventosApagados = [];
+    localStorage.removeItem('eventos_apagados_a20km');
+    renderizarCalendario();
+});
+
+// 6. FILTRO INTERATIVO DOS HORÁRIOS DE TREINO
 const filterBtns = document.querySelectorAll('.filter-btn');
 const scheduleCards = document.querySelectorAll('.schedule-card');
 
@@ -99,7 +455,7 @@ filterBtns.forEach(btn => {
     });
 });
 
-// 5. NOTÍCIAS & TORNEIOS: UPLOAD DE FOTO, LER MAIS, PESQUISAR, FILTRAR E ELIMINAR
+// 7. NOTÍCIAS & TORNEIOS: UPLOAD DE FOTO, LER MAIS, PESQUISAR, FILTRAR E ELIMINAR
 const btnToggleNoticia = document.getElementById('toggleFormNoticia');
 const formNoticia = document.getElementById('formNoticia');
 const listaNoticias = document.getElementById('listaNoticias');
@@ -157,32 +513,6 @@ inputFotoFicheiro.addEventListener('change', function() {
         nomeFicheiroEscolhido.textContent = 'Escolher Foto (opcional)';
     }
 });
-
-// Converte e redimensiona a foto escolhida para caber bem no localStorage
-function lerImagemComoBase64(ficheiro) {
-    return new Promise((resolve) => {
-        if (!ficheiro) {
-            resolve(FOTO_PADRAO_NOTICIA);
-            return;
-        }
-        const reader = new FileReader();
-        reader.onload = function(evento) {
-            const img = new Image();
-            img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const maxWidth = 800;
-                const scale = Math.min(1, maxWidth / img.width);
-                canvas.width = img.width * scale;
-                canvas.height = img.height * scale;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                resolve(canvas.toDataURL('image/jpeg', 0.8));
-            };
-            img.src = evento.target.result;
-        };
-        reader.readAsDataURL(ficheiro);
-    });
-}
 
 function classificarResultado(texto) {
     const t = texto.toLowerCase();
@@ -268,7 +598,6 @@ function criarElementoNoticia(noticia) {
     bodyDiv.appendChild(h3El);
     bodyDiv.appendChild(pEl);
 
-    // Se o texto for longo, limita a 3 linhas e cria botão "Ler mais"
     if (noticia.resumo.length > 135) {
         pEl.classList.add('news-text-clamped');
 
@@ -355,7 +684,7 @@ formNoticia.addEventListener('submit', async function(e) {
     const atletaRaw = document.getElementById('atletaNome').value.trim();
     const resultadoRaw = document.getElementById('resultadoTexto').value.trim();
     const ficheiroFoto = inputFotoFicheiro.files[0];
-    const fotoDataUrl = await lerImagemComoBase64(ficheiroFoto);
+    const fotoDataUrl = await lerImagemRedimensionada(ficheiroFoto, FOTO_PADRAO_NOTICIA);
 
     const novaNoticia = {
         id: 'noticia-' + Date.now(),
@@ -376,7 +705,7 @@ formNoticia.addEventListener('submit', async function(e) {
     formNoticia.classList.add('hidden');
 });
 
-// 6. FORMULÁRIO DE CONTACTO / MARCAÇÃO
+// 8. FORMULÁRIO DE CONTACTO / MARCAÇÃO
 document.getElementById('contactoForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const nome = document.getElementById('nomeContacto').value;
@@ -387,7 +716,7 @@ document.getElementById('contactoForm').addEventListener('submit', function(e) {
     this.reset();
 });
 
-// 7. BOTÕES COPIAR TELEFONE E EMAIL
+// 9. BOTÕES COPIAR TELEFONE E EMAIL
 document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
         const valor = btn.getAttribute('data-copy');
