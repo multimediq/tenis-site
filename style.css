@@ -135,20 +135,30 @@ nav a {
     font-weight: 600;
     font-size: 0.9rem;
     padding: 0.45rem 0.8rem;
-    border-radius: 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(92, 19, 73, 0.35);
+    background-color: var(--fundo-cartao);
     transition: all 0.2s ease;
 }
 
+body.dark-mode nav a {
+    border-color: rgba(212, 234, 24, 0.35);
+}
+
 nav a:hover {
-    background-color: var(--fundo-cartao);
+    border-color: var(--roxo-clube);
+    background-color: var(--fundo-elevado);
     color: var(--roxo-clube);
+    transform: translateY(-1px);
 }
 
 body.dark-mode nav a:hover {
+    border-color: var(--amarelo-bola);
     color: var(--amarelo-bola);
 }
 
 nav a.active {
+    border-color: var(--roxo-clube);
     background-color: var(--roxo-clube);
     color: var(--amarelo-bola);
 }
