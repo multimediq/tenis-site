@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ténis A20kmAlmeirim | Clube & Escola de Ténis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra Superior de Meteorologia & Estado dos Campos -->
+    <div class="weather-bar">
+        <div class="weather-info" id="weather-widget">
+            <span>⏳ A verificar meteorologia em Almeirim...</span>
+        </div>
+        <div class="court-status" id="court-status">
+            <span>🎾 3 Campos Piso Rápido (Descobertos)</span>
+        </div>
+    </div>
+
+    <!-- Cabeçalho e Menu de Navegação por Páginas -->
+    <header>
+        <a href="#" class="brand" data-page="home">
+            <img src="tenisalmeirim_norm.jpg" alt="Logótipo Ténis A20kmAlmeirim">
+            <span>Ténis <strong>A20kmAlmeirim</strong></span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="campos">Os 3 Campos</a></li>
+                <li><a href="#" class="nav-link" data-page="noticias">Notícias & Torneios</a></li>
+                <li><a href="#" class="nav-link" data-page="horarios">Horários</a></li>
+                <li><a href="#" class="nav-link" data-page="precos">Preços & FAQ</a></li>
+                <li><a href="#" class="nav-link" data-page="equipa">Equipa Técnica</a></li>
+                <li><a href="#" class="nav-link" data-page="contactos">Localização & Contactos</a></li>
+            </ul>
+        </nav>
+        <button id="themeToggle" class="theme-btn" title="Alternar Modo Escuro/Claro" aria-label="Alternar tema">
+            🌙
+        </button>
+    </header>
+
+    <!-- ÁREA PRINCIPAL ONDE AS PÁGINAS TROCAM -->
+    <main>
+
+        <!-- PÁGINA 1: HOME -->
+        <section id="page-home" class="page-view active">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="badge">Associação 20km de Almeirim • Secção de Ténis</span>
+                    <h1>Vive o Ténis em Almeirim</h1>
+                    <p>Iniciação, pré-competição e competição nos <strong>3 campos de piso rápido descobertos</strong> do Parque da Zona Norte.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary go-to-page" data-page="horarios">Ver Horários de Treino</button>
+                        <button class="btn btn-outline go-to-page" data-page="campos">Conhecer os 3 Campos</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-header">
+                    <h2>Bem-vindo ao Ténis A20kmAlmeirim</h2>
+                    <p>Explora as secções do nosso clube nos botões abaixo.</p>
+                </div>
+                <div class="home-shortcuts">
+                    <div class="shortcut-card go-to-page" data-page="campos">
+                        <span class="shortcut-icon">🏟️</span>
+                        <h3>Os 3 Campos</h3>
+                        <p>Conhece os courts de piso rápido descobertos do Parque da Zona Norte.</p>
+                    </div>
+                    <div class="shortcut-card go-to-page" data-page="noticias">
+                        <span class="shortcut-icon">🏆</span>
+                        <h3>Notícias & Torneios</h3>
+                        <p>Pesquisa fotos e resultados dos nossos jogadores nas competições.</p>
+                    </div>
+                    <div class="shortcut-card go-to-page" data-page="horarios">
+                        <span class="shortcut-icon">⏰</span>
+                        <h3>Horários de Treino</h3>
+                        <p>Consulta os dias de Pré-Competição, Competição e treinos extra.</p>
+                    </div>
+                    <div class="shortcut-card go-to-page" data-page="precos">
+                        <span class="shortcut-icon">💳</span>
+                        <h3>Preçário & FAQ</h3>
+                        <p>Mensalidades de treino a 45€/mês, aluguer a 3€/hora e perguntas frequentes.</p>
+                    </div>
+                    <div class="shortcut-card go-to-page" data-page="equipa">
+                        <span class="shortcut-icon">🎾</span>
+                        <h3>Equipa Técnica</h3>
+                        <p>Treinadores Martinho Cruz, José Rodrigues e homenagem ao Prof. António Féria.</p>
+                    </div>
+                    <div class="shortcut-card go-to-page" data-page="contactos">
+                        <span class="shortcut-icon">📍</span>
+                        <h3>Localização & Contactos</h3>
+                        <p>Marcações nas Piscinas de Almeirim (243 594 130) e redes sociais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 2: GALERIA DOS 3 CAMPOS DE PISO RÁPIDO -->
+        <section id="page-campos" class="page-view">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Os Nossos 3 Campos de Piso Rápido</h2>
+                    <p>Instalações ao ar livre (sem cobertura) situadas no Parque da Zona Norte, Avenida D. João I – Almeirim.</p>
+                </div>
+
+                <div class="courts-gallery">
+                    <div class="court-card">
+                        <div class="court-img" style="background-image: url('https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=700&q=80');">
+                            <span class="court-tag">Court 1 • Principal</span>
+                        </div>
+                        <div class="court-body">
+                            <h3>Campo N.º 1 — Piso Rápido</h3>
+                            <p>Superfície de ressalto rápido e regular ao ar livre, utilizada para treinos de Competição, encontros oficiais e aluguer ao público.</p>
+                            <ul class="court-specs">
+                                <li>☀️ Ar livre (sem cobertura)</li>
+                                <li>👟 Calçado específico de ténis (non-marking)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="court-card">
+                        <div class="court-img" style="background-image: url('https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=700&q=80');">
+                            <span class="court-tag">Court 2 • Treino & Jogo</span>
+                        </div>
+                        <div class="court-body">
+                            <h3>Campo N.º 2 — Piso Rápido</h3>
+                            <p>Court descoberto dedicado às sessões de Pré-Competição, Competição e jogos singulares ou pares.</p>
+                            <ul class="court-specs">
+                                <li>☀️ Ar livre (sem cobertura)</li>
+                                <li>💶 Aluguer avulso: 3€ / hora</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="court-card">
+                        <div class="court-img" style="background-image: url('https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=700&q=80');">
+                            <span class="court-tag">Court 3 • Formação</span>
+                        </div>
+                        <div class="court-body">
+                            <h3>Campo N.º 3 — Piso Rápido</h3>
+                            <p>Espaço ideal para os escalões de Iniciação, mini-ténis, trabalho técnico e reservas individuais.</p>
+                            <ul class="court-specs">
+                                <li>☀️ Ar livre (sem cobertura)</li>
+                                <li>📞 Reserva: Piscinas de Almeirim (243 594 130)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regras de Utilização dos Courts -->
+                <div class="court-rules-box">
+                    <h3>📋 Normas de Utilização dos 3 Courts</h3>
+                    <div class="rules-grid">
+                        <div><strong>1. Calçado Adequado:</strong> É obrigatório o uso de sapatilhas próprias para ténis que não marquem o piso rápido.</div>
+                        <div><strong>2. Condições Meteorológicas:</strong> Como os 3 campos são descobertos, em caso de chuva o piso fica interdito por segurança.</div>
+                        <div><strong>3. Marcações:</strong> As reservas de 3€/hora são efetuadas nas Piscinas de Almeirim ou pelo telefone 243 594 130.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 3: NOTÍCIAS & TORNEIOS -->
+        <section id="page-noticias" class="page-view">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Notícias & Resultados de Torneios</h2>
+                    <p>Acompanha o percurso e as conquistas dos nossos atletas dentro e fora de casa.</p>
+                    <button id="toggleFormNoticia" class="btn btn-secondary">+ Publicar Resultado de Atleta</button>
+                </div>
+
+                <!-- Barra de Pesquisa e Filtro de Resultados -->
+                <div class="news-controls">
+                    <div class="search-box">
+                        <input type="text" id="pesquisaNoticia" placeholder="🔍 Pesquisar por nome do jogador ou torneio...">
+                    </div>
+                    <div class="news-filters">
+                        <button class="news-filter-btn active" data-resultado="todos">Todos</button>
+                        <button class="news-filter-btn" data-resultado="campeao">🏆 Campeões</button>
+                        <button class="news-filter-btn" data-resultado="finalista">🥈 Finalistas</button>
+                        <button class="news-filter-btn" data-resultado="outros">🎾 Outros Resultados</button>
+                        <button id="reporNoticiasBtn" type="button" class="reset-news-btn" title="Repor notícias iniciais">↩️ Repor</button>
+                    </div>
+                </div>
+
+                <!-- Formulário dinâmico (JS) para adicionar novos resultados -->
+                <form id="formNoticia" class="news-form hidden">
+                    <h3>Novo Resultado de Torneio</h3>
+                    <div class="form-grid">
+                        <input type="text" id="atletaNome" placeholder="Nome do Jogador (ex: João Silva)" required>
+                        <input type="text" id="torneioNome" placeholder="Nome do Torneio (ex: Open de Santarém Sub-16)" required>
+                        <input type="text" id="resultadoTexto" placeholder="Resultado (ex: Campeão Singular / Finalista)" required>
+                        <label for="fotoFicheiro" class="file-upload-label">
+                            📷 <span id="nomeFicheiroEscolhido">Escolher Foto (opcional)</span>
+                            <input type="file" id="fotoFicheiro" accept="image/*" hidden>
+                        </label>
+                    </div>
+                    <textarea id="resumoNoticia" rows="3" placeholder="Resumo ou crónica completa da prestação do atleta..." required></textarea>
+                    <button type="submit" class="btn btn-primary">Publicar no Mural</button>
+                </form>
+
+                <!-- Mensagem quando a pesquisa não encontra nada -->
+                <p id="semResultadosMsg" class="empty-msg hidden">Nenhum resultado encontrado para essa pesquisa.</p>
+
+                <!-- Grelha de Cartões de Notícias -->
+                <div class="news-grid" id="listaNoticias"></div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 4: HORÁRIOS -->
+        <section id="page-horarios" class="page-view">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Horários de Treinos</h2>
+                    <p>Planeamento semanal nos 3 campos de piso rápido descobertos do Parque da Zona Norte.</p>
+                </div>
+
+                <!-- Filtro rápido de escalão em JS -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="todos">Todos os Treinos</button>
+                    <button class="filter-btn" data-filter="pre">Pré-Competição</button>
+                    <button class="filter-btn" data-filter="comp">Competição</button>
+                </div>
+
+                <div class="schedule-grid">
+                    <div class="schedule-card" data-categoria="pre">
+                        <div class="day-badge">Segunda-Feira</div>
+                        <h3>Pré-Competição <span class="extra-tag">Treino Extra</span></h3>
+                        <p class="time">⏰ 18h30 às 20h30</p>
+                        <p class="desc">Reforço técnico, consistência de fundo do court e jogos condicionados.</p>
+                    </div>
+
+                    <div class="schedule-card" data-categoria="comp">
+                        <div class="day-badge">Terça-Feira</div>
+                        <h3>Competição</h3>
+                        <p class="time">⏰ 18h30 às 20h30</p>
+                        <p class="desc">Intensidade alta, padrões táticos de encontro e preparação física específica.</p>
+                    </div>
+
+                    <div class="schedule-card" data-categoria="pre">
+                        <div class="day-badge">Quarta-Feira</div>
+                        <h3>Pré-Competição</h3>
+                        <p class="time">⏰ 18h30 às 20h30</p>
+                        <p class="desc">Desenvolvimento de serviço, resposta e transição para a rede.</p>
+                    </div>
+
+                    <div class="schedule-card" data-categoria="comp">
+                        <div class="day-badge">Quarta-Feira</div>
+                        <h3>Competição <span class="extra-tag">Treino Extra</span></h3>
+                        <p class="time">⏰ 20h30 às 22h30</p>
+                        <p class="desc">Sessão noturna focada em situações reais de ponto, tie-breaks e estratégia.</p>
+                    </div>
+
+                    <div class="schedule-card" data-categoria="comp">
+                        <div class="day-badge">Quinta-Feira</div>
+                        <h3>Competição</h3>
+                        <p class="time">⏰ 18h30 às 20h30</p>
+                        <p class="desc">Trabalho técnico-tático individualizado e preparação para torneios de fim de semana.</p>
+                    </div>
+
+                    <div class="schedule-card" data-categoria="pre">
+                        <div class="day-badge">Sexta-Feira</div>
+                        <h3>Pré-Competição</h3>
+                        <p class="time">⏰ 18h30 às 20h30</p>
+                        <p class="desc">Jogos competitivos internos, regras de arbitragem e espírito de equipa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 5: PREÇOS & FAQ -->
+        <section id="page-precos" class="page-view">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Tabela de Preços</h2>
+                    <p>Aluguer de campos e mensalidades de treino no Ténis A20kmAlmeirim.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <h3>Aluguer de Campo</h3>
+                        <div class="price">3€ <span>/ hora</span></div>
+                        <ul>
+                            <li>✔ 3 Campos de Piso Rápido Descobertos</li>
+                            <li>✔ Parque da Zona Norte – Almeirim</li>
+                            <li>✔ Marcações nas Piscinas de Almeirim</li>
+                            <li>✔ Contacto direto: 243 594 130</li>
+                        </ul>
+                        <button class="btn btn-outline-dark go-to-page" data-page="contactos">Como Reservar</button>
+                    </div>
+
+                    <div class="price-card featured">
+                        <div class="popular-badge">Escola de Ténis</div>
+                        <h3>Mensalidade Treinos</h3>
+                        <div class="price">45€ <span>/ mês</span></div>
+                        <ul>
+                            <li>✔ Iniciação, Pré-Competição e Competição</li>
+                            <li>✔ Treinos orientados por equipa certificada</li>
+                            <li>✔ Acompanhamento técnico e competitivo</li>
+                            <li>✔ Inscrições nas Piscinas de Almeirim</li>
+                        </ul>
+                        <button class="btn btn-primary go-to-page" data-page="contactos" style="width:100%;">Inscrever Agora</button>
+                    </div>
+                </div>
+
+                <!-- Perguntas Frequentes (FAQ) -->
+                <div class="faq-section">
+                    <h3>❓ Perguntas Frequentes</h3>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>Como posso alugar um campo para jogar com amigos?</summary>
+                            <p>O aluguer custa <strong>3€ por hora</strong> e a marcação é feita presencialmente nas <strong>Piscinas de Almeirim</strong> ou através do telefone <strong>243 594 130</strong>.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>O que acontece se estiver a chover na hora do treino?</summary>
+                            <p>Como os 3 campos de piso rápido do Parque da Zona Norte são descobertos (sem cobertura), os treinos ao ar livre são adiados ou adaptados por motivos de segurança. Podes confirmar o estado na barra superior do site.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Preciso de comprar raquete logo na primeira aula?</summary>
+                            <p>Para uma aula experimental de Iniciação não precisas de investir logo numa raquete — apenas sapatilhas confortáveis que não marquem o piso rápido e roupa desportiva.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 6: EQUIPA TÉCNICA -->
+        <section id="page-equipa" class="page-view">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Equipa Técnica</h2>
+                    <p>Treinadores dedicados à formação e evolução de cada jogador.</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <img src="Martinho.jpg" alt="Martinho Cruz" class="team-photo">
+                        <h3>Martinho Cruz</h3>
+                        <span class="role">Treinador de Competição e Pré-Competição</span>
+                        <p>Treinador certificado pela <strong>Federação Portuguesa de Ténis (FPT)</strong> e com certificação da <strong>Global Professional Tennis Coach Association (GPTCA)</strong>.</p>
+                    </div>
+
+                    <div class="team-card">
+                        <img src="jose.jpg.jpg" alt="José Rodrigues" class="team-photo">
+                        <h3>José Rodrigues</h3>
+                        <span class="role">Treinador de Iniciação</span>
+                        <p>Especialista no desenvolvimento motor, mini-ténis e transição dos jovens atletas para o quadro competitivo.</p>
+                    </div>
+                </div>
+
+                <!-- Menção Honrosa -->
+                <div class="honorable-mention">
+                    <div class="hm-wrapper">
+                        <img src="antonio.jpg.jpg" alt="Prof. António Féria" class="hm-photo">
+                        <div class="hm-text">
+                            <div class="hm-badge">⭐ Menção Honrosa</div>
+                            <h3>Prof. António Féria</h3>
+                            <p>Mais do que ensinar os primeiros passos no court, o Prof. António Féria — <strong>além de um grande professor, uma excelente pessoa</strong> — ajudou a construir a história do ténis na Associação 20km de Almeirim. O nosso profundo agradecimento por uma vida dedicada à <strong>Iniciação</strong>, pela paciência, pelo exemplo humano e por ter despertado a paixão pela modalidade em tantas gerações de atletas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 7: LOCALIZAÇÃO & CONTACTOS -->
+        <section id="page-contactos" class="page-view">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Localização & Contactos</h2>
+                    <p>Encontra os nossos courts em Almeirim e faz a tua marcação.</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="contact-details">
+                        <div class="info-block">
+                            <h3>🏟️ Court’s de Ténis</h3>
+                            <p><strong>Parque da Zona Norte</strong><br>Avenida D. João I – Almeirim</p>
+                            <p class="small-detail">3 Campos de Piso Rápido (Sem Cobertura)</p>
+                        </div>
+
+                        <div class="info-block">
+                            <h3>📞 Marcações de Court’s e Aulas</h3>
+                            <p><strong>Piscinas de Almeirim</strong></p>
+                            <div class="copy-row">
+                                <span>Telefone: <a href="tel:+351243594130" class="contact-link">243 594 130</a></span>
+                                <button type="button" class="copy-btn" data-copy="243594130">📋 Copiar</button>
+                            </div>
+                        </div>
+
+                        <div class="info-block">
+                            <h3>🌐 Contactos & Redes Sociais</h3>
+                            <div class="copy-row">
+                                <span>Email: <a href="mailto:tenisalmeirim@gmail.com" class="contact-link">tenisalmeirim@gmail.com</a></span>
+                                <button type="button" class="copy-btn" data-copy="tenisalmeirim@gmail.com">📋 Copiar</button>
+                            </div>
+                            <div class="social-links">
+                                <a href="https://instagram.com/tenisalmeirim" target="_blank" class="social-btn">📸 Instagram: @tenisalmeirim</a>
+                                <a href="https://facebook.com/tenisalmeirim" target="_blank" class="social-btn">📘 Facebook.com/tenisalmeirim</a>
+                            </div>
+                        </div>
+
+                        <form id="contactoForm" class="contact-form">
+                            <h4>Envia uma mensagem rápida</h4>
+                            <input type="text" id="nomeContacto" placeholder="O teu nome" required>
+                            <input type="tel" id="telContacto" placeholder="Telemóvel" required>
+                            <select id="assuntoContacto">
+                                <option value="Aula Experimental">Marcar Aula Experimental</option>
+                                <option value="Informações de Treinos">Informações sobre Treinos (45€/mês)</option>
+                                <option value="Aluguer de Court">Dúvida sobre Aluguer de Court (3€/hora)</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary">Enviar Pedido</button>
+                            <p id="feedbackContacto" class="feedback-msg"></p>
+                        </form>
+                    </div>
+
+                    <!-- Mapa Google Maps centrado na Av. D. João I / Parque da Zona Norte, Almeirim -->
+                    <div class="map-box">
+                        <iframe 
+                            src="https://www.google.com/maps?q=Avenida+D.+Joao+I,+Almeirim,+Portugal&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé (visível em todas as páginas) -->
+    <footer>
+        <p>© 2026 <strong>Ténis A20kmAlmeirim</strong> • Parque da Zona Norte, Almeirim</p>
+        <p class="small-note">Esboço oficial desenvolvido em HTML5, CSS3 e JavaScript.</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
