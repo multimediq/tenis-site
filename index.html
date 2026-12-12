@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ténis A20kmAlmeirim | Clube & Escola de Ténis</title>
+    <title>Ténis Almeirim | Clube & Escola de Ténis</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,149 +18,87 @@
         </div>
     </div>
 
-    <!-- Cabeçalho e Menu de Navegação por Páginas -->
-    <header>
-        <a href="#" class="brand" data-page="home">
-            <img src="tenisalmeirim_norm.jpg" alt="Logótipo Ténis A20kmAlmeirim">
-            <span>Associação Ténis <strong>A20kmAlmeirim</strong></span>
+    <!-- Cabeçalho Institucional Limpo com Menu na Mesma Linha -->
+    <header class="inst-header">
+        <a href="#" class="brand-inst" data-page="noticias">
+            <img src="tenisalmeirim_norm.jpg" alt="Logótipo Ténis Almeirim">
+            <div class="brand-inst-text">
+                <span class="brand-inst-title">Ténis Almeirim</span>
+                <span class="brand-inst-sub">Associação 20 km de Almeirim · Com o apoio da Câmara Municipal de Almeirim</span>
+            </div>
         </a>
-        <nav>
-            <ul>
-                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
-                <li><a href="#" class="nav-link nav-destaque" data-page="feed">📰 Feed Atletas</a></li>
-                <li><a href="#" class="nav-link" data-page="calendario">📅 Eventos & Jogos</a></li>
-                <li><a href="#" class="nav-link" data-page="campos">Os 3 Campos</a></li>
-                <li><a href="#" class="nav-link" data-page="noticias">Notícias & Torneios</a></li>
-                <li><a href="#" class="nav-link" data-page="horarios">Horários</a></li>
-                <li><a href="#" class="nav-link" data-page="precos">Preços & FAQ</a></li>
-                <li><a href="#" class="nav-link" data-page="equipa">Equipa Técnica</a></li>
-                <li><a href="#" class="nav-link" data-page="contactos">Localização & Contactos</a></li>
-            </ul>
-        </nav>
-        <button id="themeToggle" class="theme-btn" title="Alternar Modo Escuro/Claro" aria-label="Alternar tema">
-            🌙
-        </button>
+
+        <div class="header-nav-group">
+            <nav aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="noticias">Notícias</a></li>
+                    <li><a href="#" class="nav-link" data-page="calendario">Calendário</a></li>
+                    <li><a href="#" class="nav-link" data-page="campos">3 Campos</a></li>
+                    <li><a href="#" class="nav-link" data-page="horarios">Horários</a></li>
+                    <li><a href="#" class="nav-link" data-page="precos">Preços & FAQ</a></li>
+                    <li><a href="#" class="nav-link" data-page="equipa">Equipa</a></li>
+                    <li><a href="#" class="nav-link" data-page="contactos">Contactos</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle" class="theme-btn" title="Alternar Modo Escuro/Claro" aria-label="Alternar tema">
+                🌙
+            </button>
+        </div>
     </header>
 
     <!-- ÁREA PRINCIPAL ONDE AS PÁGINAS TROCAM -->
     <main>
 
-        <!-- PÁGINA 1: HOME -->
-        <section id="page-home" class="page-view active">
+        <!-- HOMEPAGE: NOTÍCIAS & TORNEIOS -->
+        <section id="page-noticias" class="page-view active">
             <div class="hero">
                 <div class="hero-content">
-                    <span class="badge">Associação 20km de Almeirim • Secção de Ténis</span>
-                    <h1>Vive o Ténis em Almeirim</h1>
-                    <p>Iniciação, pré-competição e competição nos <strong>3 campos de piso rápido descobertos</strong> do Parque da Zona Norte.</p>
+                    <span class="badge">Associação 20 km de Almeirim · Com o apoio da Câmara Municipal de Almeirim</span>
+                    <h1>Notícias & Resultados de Torneios</h1>
+                    <p>Acompanha o percurso e as conquistas dos nossos atletas nos <strong>3 campos de piso rápido descobertos</strong> do Parque da Zona Norte e nas provas oficiais.</p>
                     <div class="hero-buttons">
-                        <button class="btn btn-primary go-to-page" data-page="feed">📰 Feed dos Atletas</button>
-                        <button class="btn btn-outline go-to-page" data-page="calendario">📅 Calendário de Jogos</button>
+                        <button class="btn btn-primary go-to-page" data-page="calendario">📅 Calendário de Jogos</button>
+                        <button id="toggleFormNoticia" type="button" class="btn btn-outline">+ Publicar Resultado</button>
                     </div>
                 </div>
             </div>
 
             <div class="container">
-                <!-- Destaque Direto do Feed dos Atletas na Home -->
-                <div class="home-feed-spotlight">
-                    <div class="spotlight-header">
-                        <div>
-                            <span class="feed-pill">⭐ Em Destaque</span>
-                            <h2>Últimas do Feed dos Nossos Atletas</h2>
-                        </div>
-                        <button class="btn btn-secondary go-to-page" data-page="feed">Abrir Feed Completo →</button>
+                <!-- Barra de Pesquisa e Filtro de Resultados -->
+                <div class="news-controls">
+                    <div class="search-box">
+                        <input type="text" id="pesquisaNoticia" placeholder="🔍 Pesquisar por nome do jogador ou torneio...">
                     </div>
-                    <div class="spotlight-grid" id="homeFeedPreview"></div>
+                    <div class="news-filters">
+                        <button class="news-filter-btn active" data-resultado="todos">Todos</button>
+                        <button class="news-filter-btn" data-resultado="campeao">🏆 Campeões</button>
+                        <button class="news-filter-btn" data-resultado="finalista">🥈 Finalistas</button>
+                        <button class="news-filter-btn" data-resultado="outros">🎾 Outros Resultados</button>
+                        <button id="reporNoticiasBtn" type="button" class="reset-news-btn" title="Repor notícias iniciais">↩️ Repor</button>
+                    </div>
                 </div>
 
-                <div class="section-header" style="margin-top: 3rem;">
-                    <h2>Explora o Clube</h2>
-                    <p>Acede rapidamente a todas as secções do Ténis A20kmAlmeirim.</p>
-                </div>
-                <div class="home-shortcuts">
-                    <div class="shortcut-card go-to-page" data-page="feed">
-                        <span class="shortcut-icon">📰</span>
-                        <h3>Feed dos Atletas</h3>
-                        <p>Acompanha as histórias, convocações e momentos dos jogadores em destaque.</p>
-                    </div>
-                    <div class="shortcut-card go-to-page" data-page="calendario">
-                        <span class="shortcut-icon">📅</span>
-                        <h3>Eventos & Jogos</h3>
-                        <p>Consulta os próximos encontros, torneios e atividades do clube.</p>
-                    </div>
-                    <div class="shortcut-card go-to-page" data-page="campos">
-                        <span class="shortcut-icon">🏟️</span>
-                        <h3>Os 3 Campos</h3>
-                        <p>Conhece os courts de piso rápido descobertos do Parque da Zona Norte.</p>
-                    </div>
-                    <div class="shortcut-card go-to-page" data-page="noticias">
-                        <span class="shortcut-icon">🏆</span>
-                        <h3>Notícias & Torneios</h3>
-                        <p>Pesquisa fotos e resultados dos nossos jogadores nas competições.</p>
-                    </div>
-                    <div class="shortcut-card go-to-page" data-page="horarios">
-                        <span class="shortcut-icon">⏰</span>
-                        <h3>Horários de Treino</h3>
-                        <p>Consulta os dias de Pré-Competição, Competição e treinos extra.</p>
-                    </div>
-                    <div class="shortcut-card go-to-page" data-page="precos">
-                        <span class="shortcut-icon">💳</span>
-                        <h3>Preçário & FAQ</h3>
-                        <p>Mensalidades de treino a 45€/mês, aluguer a 3€/hora e perguntas frequentes.</p>
-                    </div>
-                    <div class="shortcut-card go-to-page" data-page="equipa">
-                        <span class="shortcut-icon">🎾</span>
-                        <h3>Equipa Técnica</h3>
-                        <p>Diretor Técnico José Rodrigues, Martinho Cruz e Prof. António Féria.</p>
-                    </div>
-                    <div class="shortcut-card go-to-page" data-page="contactos">
-                        <span class="shortcut-icon">📍</span>
-                        <h3>Localização & Contactos</h3>
-                        <p>Marcações nas Piscinas de Almeirim (243 594 130) e redes sociais.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PÁGINA DESTAQUE: FEED DE NOTÍCIAS DOS ATLETAS -->
-        <section id="page-feed" class="page-view">
-            <div class="container">
-                <div class="feed-hero-banner">
-                    <span class="feed-pill">⭐ Em Destaque no Clube</span>
-                    <h2>Feed de Notícias dos Nossos Atletas</h2>
-                    <p>Crónicas, estreias, superações e momentos especiais vividos pelos jogadores da A20kmAlmeirim.</p>
-                    <button id="toggleFormFeed" class="btn btn-primary">+ Publicar no Feed</button>
-                </div>
-
-                <div class="feed-top-bar">
-                    <div class="feed-filters">
-                        <button class="feed-filter-btn active" data-feed="todos">Tudo</button>
-                        <button class="feed-filter-btn" data-feed="competicao">🎾 Competição</button>
-                        <button class="feed-filter-btn" data-feed="formacao">🌱 Formação</button>
-                        <button class="feed-filter-btn" data-feed="clube">💜 Espírito de Equipa</button>
-                    </div>
-                    <button id="reporFeedBtn" type="button" class="reset-news-btn" title="Repor publicações iniciais">↩️ Repor Feed</button>
-                </div>
-
-                <form id="formFeed" class="news-form hidden">
-                    <h3>Nova Atualização no Feed dos Atletas</h3>
+                <!-- Formulário dinâmico (JS) para adicionar novos resultados -->
+                <form id="formNoticia" class="news-form hidden">
+                    <h3>Novo Resultado de Torneio</h3>
                     <div class="form-grid">
-                        <input type="text" id="feedTitulo" placeholder="Título da notícia (ex: Primeira vitória em Sub-14)" required>
-                        <input type="text" id="feedAtleta" placeholder="Atleta(s) em destaque" required>
-                        <select id="feedCategoria">
-                            <option value="competicao">Competição</option>
-                            <option value="formacao">Formação</option>
-                            <option value="clube">Espírito de Equipa</option>
-                        </select>
-                        <label for="feedFotoFicheiro" class="file-upload-label">
-                            📷 <span id="nomeFeedFicheiro">Foto (opcional)</span>
-                            <input type="file" id="feedFotoFicheiro" accept="image/*" hidden>
+                        <input type="text" id="atletaNome" placeholder="Nome do Jogador (ex: João Silva)" required>
+                        <input type="text" id="torneioNome" placeholder="Nome do Torneio (ex: Open de Santarém Sub-16)" required>
+                        <input type="text" id="resultadoTexto" placeholder="Resultado (ex: Campeão Singular / Finalista)" required>
+                        <label for="fotoFicheiro" class="file-upload-label">
+                            📷 <span id="nomeFicheiroEscolhido">Escolher Foto (opcional)</span>
+                            <input type="file" id="fotoFicheiro" accept="image/*" hidden>
                         </label>
                     </div>
-                    <textarea id="feedTexto" rows="3" placeholder="Escreve o relato ou destaque do atleta..." required></textarea>
-                    <button type="submit" class="btn btn-primary">Publicar no Feed</button>
+                    <textarea id="resumoNoticia" rows="3" placeholder="Resumo ou crónica completa da prestação do atleta..." required></textarea>
+                    <button type="submit" class="btn btn-primary">Publicar no Mural</button>
                 </form>
 
-                <div class="feed-stream" id="listaFeed"></div>
+                <!-- Mensagem quando a pesquisa não encontra nada -->
+                <p id="semResultadosMsg" class="empty-msg hidden">Nenhum resultado encontrado para essa pesquisa.</p>
+
+                <!-- Grelha de Cartões de Notícias -->
+                <div class="news-grid" id="listaNoticias"></div>
             </div>
         </section>
 
@@ -169,7 +107,7 @@
             <div class="container">
                 <div class="section-header">
                     <h2>Calendário de Eventos e Jogos</h2>
-                    <p>Próximos encontros, torneios e convívios do Ténis A20kmAlmeirim.</p>
+                    <p>Próximos encontros, torneios e convívios do Ténis Almeirim.</p>
                     <button id="toggleFormEvento" class="btn btn-secondary">+ Adicionar Evento ou Jogo</button>
                 </div>
 
@@ -212,7 +150,7 @@
             </div>
         </section>
 
-        <!-- PÁGINA 2: GALERIA DOS 3 CAMPOS DE PISO RÁPIDO -->
+        <!-- PÁGINA: GALERIA DOS 3 CAMPOS DE PISO RÁPIDO -->
         <section id="page-campos" class="page-view">
             <div class="container">
                 <div class="section-header">
@@ -275,50 +213,7 @@
             </div>
         </section>
 
-        <!-- PÁGINA 3: NOTÍCIAS & TORNEIOS -->
-        <section id="page-noticias" class="page-view">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Notícias & Resultados de Torneios</h2>
-                    <p>Acompanha o percurso e as conquistas dos nossos atletas dentro e fora de casa.</p>
-                    <button id="toggleFormNoticia" class="btn btn-secondary">+ Publicar Resultado de Atleta</button>
-                </div>
-
-                <div class="news-controls">
-                    <div class="search-box">
-                        <input type="text" id="pesquisaNoticia" placeholder="🔍 Pesquisar por nome do jogador ou torneio...">
-                    </div>
-                    <div class="news-filters">
-                        <button class="news-filter-btn active" data-resultado="todos">Todos</button>
-                        <button class="news-filter-btn" data-resultado="campeao">🏆 Campeões</button>
-                        <button class="news-filter-btn" data-resultado="finalista">🥈 Finalistas</button>
-                        <button class="news-filter-btn" data-resultado="outros">🎾 Outros Resultados</button>
-                        <button id="reporNoticiasBtn" type="button" class="reset-news-btn" title="Repor notícias iniciais">↩️ Repor</button>
-                    </div>
-                </div>
-
-                <form id="formNoticia" class="news-form hidden">
-                    <h3>Novo Resultado de Torneio</h3>
-                    <div class="form-grid">
-                        <input type="text" id="atletaNome" placeholder="Nome do Jogador (ex: João Silva)" required>
-                        <input type="text" id="torneioNome" placeholder="Nome do Torneio (ex: Open de Santarém Sub-16)" required>
-                        <input type="text" id="resultadoTexto" placeholder="Resultado (ex: Campeão Singular / Finalista)" required>
-                        <label for="fotoFicheiro" class="file-upload-label">
-                            📷 <span id="nomeFicheiroEscolhido">Escolher Foto (opcional)</span>
-                            <input type="file" id="fotoFicheiro" accept="image/*" hidden>
-                        </label>
-                    </div>
-                    <textarea id="resumoNoticia" rows="3" placeholder="Resumo ou crónica completa da prestação do atleta..." required></textarea>
-                    <button type="submit" class="btn btn-primary">Publicar no Mural</button>
-                </form>
-
-                <p id="semResultadosMsg" class="empty-msg hidden">Nenhum resultado encontrado para essa pesquisa.</p>
-
-                <div class="news-grid" id="listaNoticias"></div>
-            </div>
-        </section>
-
-        <!-- PÁGINA 4: HORÁRIOS -->
+        <!-- PÁGINA: HORÁRIOS -->
         <section id="page-horarios" class="page-view">
             <div class="container">
                 <div class="section-header">
@@ -378,12 +273,12 @@
             </div>
         </section>
 
-        <!-- PÁGINA 5: PREÇOS & FAQ -->
+        <!-- PÁGINA: PREÇOS & FAQ -->
         <section id="page-precos" class="page-view">
             <div class="container">
                 <div class="section-header">
                     <h2>Tabela de Preços</h2>
-                    <p>Aluguer de campos e mensalidades de treino no Ténis A20kmAlmeirim.</p>
+                    <p>Aluguer de campos e mensalidades de treino no Ténis Almeirim.</p>
                 </div>
 
                 <div class="pricing-grid">
@@ -433,7 +328,7 @@
             </div>
         </section>
 
-        <!-- PÁGINA 6: EQUIPA TÉCNICA -->
+        <!-- PÁGINA: EQUIPA TÉCNICA -->
         <section id="page-equipa" class="page-view">
             <div class="container">
                 <div class="section-header">
@@ -443,7 +338,7 @@
 
                 <div class="team-grid">
                     <div class="team-card">
-                        <img src="jose.jpg.jpg" alt="José Rodrigues" class="team-photo">
+                        <img src="j.jpg.jpg.jpg" alt="José Rodrigues" class="team-photo">
                         <h3>José Rodrigues</h3>
                         <span class="role">Diretor Técnico</span>
                         <p>Diretor Técnico do clube e treinador certificado pela Federação Portuguesa de Ténis (FPT) – Grau 2. Atualmente responsável pela formação e desenvolvimento dos nossos jovens atletas, acompanhando a sua evolução desportiva desde a iniciação até à transição para a competição.</p>
@@ -471,7 +366,7 @@
             </div>
         </section>
 
-        <!-- PÁGINA 7: LOCALIZAÇÃO & CONTACTOS -->
+        <!-- PÁGINA: LOCALIZAÇÃO & CONTACTOS -->
         <section id="page-contactos" class="page-view">
             <div class="container">
                 <div class="section-header">
@@ -540,8 +435,8 @@
 
     <!-- Rodapé (visível em todas as páginas) -->
     <footer>
-        <p>© 2026 <strong>Ténis A20kmAlmeirim</strong> • Parque da Zona Norte, Almeirim</p>
-        <p class="small-note">Esboço oficial desenvolvido em HTML5, CSS3 e JavaScript.</p>
+        <p>© 2026 <strong>Ténis Almeirim</strong> • Associação 20 km de Almeirim</p>
+        <p class="small-note">Com o apoio da Câmara Municipal de Almeirim • Parque da Zona Norte</p>
     </footer>
 
     <script src="index.js"></script>
